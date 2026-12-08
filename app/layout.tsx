@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import { EMAIL, PHONE_PRIMARY, PHONE_SECONDARY, SITE_NAME, SITE_URL, TRUSTPILOT_URL, jsonLd } from "@/lib/site";
+import { EMAIL, PHONE_PRIMARY, PHONE_SECONDARY, SERVICE_AREAS, SITE_NAME, SITE_URL, TRUSTPILOT_URL, jsonLd } from "@/lib/site";
 
 // Self-hosted at build time: no request to Google Fonts and a size-matched fallback, so text doesn't shift when it loads.
 const jakarta = Plus_Jakarta_Sans({
@@ -24,8 +24,9 @@ export const metadata: Metadata = {
     type: "website",
     siteName: SITE_NAME,
     locale: "en_US",
-    images: [{ url: "/assets/images/logo.webp", width: 240, height: 240, alt: "Columbus Home Buyers logo" }],
+    // The 1200x630 share image comes from app/opengraph-image.tsx, which applies to every page.
   },
+  twitter: { card: "summary_large_image" },
   // Set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION in Hostinger only if you verify Search Console with the HTML tag method.
   verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
     ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
@@ -44,12 +45,33 @@ const localBusiness = {
   url: SITE_URL,
   description:
     "We buy houses fast for cash in Columbus, OH and surrounding areas. No repairs, no fees, no commissions.",
-  telephone: [PHONE_PRIMARY.display, PHONE_SECONDARY.display],
+  // One canonical number; the second line is listed as an extra contact point.
+  telephone: PHONE_PRIMARY.tel,
+  contactPoint: [PHONE_PRIMARY, PHONE_SECONDARY].map((p) => ({
+    "@type": "ContactPoint",
+    telephone: p.tel,
+    contactType: "customer service",
+    areaServed: "US-OH",
+    availableLanguage: "English",
+  })),
   email: EMAIL,
   logo: `${SITE_URL}/assets/images/logo.webp`,
-  image: `${SITE_URL}/assets/images/logo.webp`,
+  image: [`${SITE_URL}/opengraph-image`, `${SITE_URL}/assets/images/logo.webp`],
   sameAs: [TRUSTPILOT_URL],
-  areaServed: { "@type": "City", name: "Columbus", containedInPlace: { "@type": "State", name: "Ohio" } },
+  areaServed: SERVICE_AREAS.map((name) => ({
+    "@type": "City",
+    name,
+    containedInPlace: { "@type": "State", name: "Ohio" },
+  })),
+  knowsAbout: [
+    "Selling a house for cash",
+    "Selling a house as-is",
+    "Inherited and probate property",
+    "Foreclosure",
+    "Tenant-occupied rental property",
+    "Code violations",
+    "Fire-damaged houses",
+  ],
   openingHours: "Mo-Su 08:00-20:00",
 };
 

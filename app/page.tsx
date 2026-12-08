@@ -6,7 +6,7 @@ import SiteFooter from "@/components/SiteFooter";
 import ChatWidget from "@/components/ChatWidget";
 import { FAQS, faqSchema } from "@/lib/faq";
 import { REVIEWS } from "@/lib/reviews";
-import { TRUSTPILOT_URL, jsonLd } from "@/lib/site";
+import { SERVICE_AREAS, TRUSTPILOT_URL, jsonLd } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -92,13 +92,14 @@ export default function Home() {
                 <span className="dot"></span> Columbus, Ohio &middot; Local Cash Buyers
               </p>
 
-              <h1 className="hero__name reveal">
+              {/* The brand is the big visual line; the h1 carries the phrase sellers search for. */}
+              <p className="hero__name reveal">
                 Columbus <span className="accent">Home Buyers</span>
-              </h1>
+              </p>
 
-              <h2 className="hero__title reveal">
-                Sell Your House Fast. <span className="nowrap">Get Paid in Cash.</span>
-              </h2>
+              <h1 className="hero__title reveal">
+                Sell Your Columbus House Fast. <span className="nowrap">Get Paid in Cash.</span>
+              </h1>
 
               <p className="hero__tagline reveal">
                 A fair cash offer in 24 hours. No repairs, no fees, no commissions.
@@ -436,10 +437,7 @@ export default function Home() {
                 <p>We're Columbus locals, not an out-of-state call center. We buy in the city and throughout the surrounding suburbs and counties.</p>
 
                 <ul className="areas__list">
-                  <li>Columbus</li><li>Westerville</li><li>Dublin</li><li>Reynoldsburg</li>
-                  <li>Hilliard</li><li>Grove City</li><li>Gahanna</li><li>Upper Arlington</li>
-                  <li>Worthington</li><li>Pickerington</li><li>Groveport</li><li>New Albany</li>
-                  <li>Canal Winchester</li><li>Whitehall</li><li>Delaware</li><li>Lancaster</li>
+                  {SERVICE_AREAS.map((city) => <li key={city}>{city}</li>)}
                 </ul>
 
                 <a href="#offer" className="btn btn--primary">See What We'll Pay <svg className="icon"><use href="#i-arrow"/></svg></a>

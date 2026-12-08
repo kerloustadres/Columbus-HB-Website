@@ -7,6 +7,17 @@ export const PHONE_SECONDARY = { display: "(740) 272-5378", tel: "+17402725378" 
 export const EMAIL = "info@columbushb.com";
 export const TRUSTPILOT_URL = "https://www.trustpilot.com/review/columbushb.com";
 
+/** Cities we buy in. Shown on the home page and listed as areaServed in the structured data. */
+export const SERVICE_AREAS = [
+  "Columbus", "Westerville", "Dublin", "Reynoldsburg",
+  "Hilliard", "Grove City", "Gahanna", "Upper Arlington",
+  "Worthington", "Pickerington", "Groveport", "New Albany",
+  "Canal Winchester", "Whitehall", "Delaware", "Lancaster",
+] as const;
+
+/** Date the home page content last changed, for the sitemap. Update it when you edit the home page's text. */
+export const HOME_UPDATED_ISO = "2026-12-09";
+
 /** Date the Privacy Policy and Terms were last changed. Update it whenever either page's text changes. */
 export const LEGAL_UPDATED = "November 22, 2026";
 export const LEGAL_UPDATED_ISO = "2026-11-22";
