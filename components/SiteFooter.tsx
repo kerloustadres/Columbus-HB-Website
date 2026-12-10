@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { GUIDES } from "@/lib/guides";
 import { EMAIL, PHONE_PRIMARY, PHONE_SECONDARY, TRUSTPILOT_URL } from "@/lib/site";
 
 /** Site-wide footer. Section links point at "/#..." so they work from every page, not only the home page. */
@@ -28,12 +29,21 @@ export default function SiteFooter({ topHref = "#top" }: { topHref?: string }) {
         </div>
 
         <div>
+          <h3>Seller Guides</h3>
+          <ul>
+            {GUIDES.filter((g) => g.kind === "guide").map((g) => (
+              <li key={g.slug}><Link href={`/${g.slug}`}>{g.title}</Link></li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
           <h3>We Buy In</h3>
           <ul>
-            <li>Columbus</li>
-            <li>Westerville</li>
-            <li>Dublin</li>
-            <li>Reynoldsburg</li>
+            <li><Link href="/">Columbus</Link></li>
+            {GUIDES.filter((g) => g.kind === "city").map((g) => (
+              <li key={g.slug}><Link href={`/${g.slug}`}>{g.title.replace("We buy houses in ", "")}</Link></li>
+            ))}
             <li><a href="/#areas">All service areas</a></li>
           </ul>
         </div>

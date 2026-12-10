@@ -16,7 +16,7 @@ export const SERVICE_AREAS = [
 ] as const;
 
 /** Date the home page content last changed, for the sitemap. Update it when you edit the home page's text. */
-export const HOME_UPDATED_ISO = "2026-12-10";
+export const HOME_UPDATED_ISO = "2026-12-11";
 
 /** Date the Privacy Policy and Terms were last changed. Update it whenever either page's text changes. */
 export const LEGAL_UPDATED = "November 22, 2026";

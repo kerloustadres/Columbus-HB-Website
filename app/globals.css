@@ -1102,7 +1102,7 @@ a.review__tag:hover { background: rgba(26, 80, 145, 0.16); }
 .footer { background: var(--navy-950); color: rgba(255, 255, 255, 0.64); font-size: 0.95rem; }
 .footer__grid {
   display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr 1.35fr;
+  grid-template-columns: 1.5fr 1fr 1.2fr 1fr 1.35fr;
   gap: 2.5rem;
   padding-block: clamp(3.5rem, 7vw, 5rem);
 }
@@ -1702,3 +1702,25 @@ a.review__tag:hover { background: rgba(26, 80, 145, 0.16); }
 @media (prefers-reduced-transparency: reduce) {
   .chat { background: var(--surface-alt); }
 }
+
+/* ============ GUIDE & CITY PAGES (components/GuidePage.tsx) ============ */
+.guide h3 { margin-top: 1.5rem; font-size: 1.05rem; font-weight: 800; line-height: var(--lh-snug); color: var(--ink); }
+.guide ol { display: grid; gap: 0.45rem; margin-top: 0.85rem; padding-left: 1.4rem; list-style: decimal; color: var(--ink-soft); }
+.guide__answer { margin-top: 1.5rem; padding: 1.1rem 1.3rem; border-left: 4px solid var(--teal-500); border-radius: 12px; background: var(--surface-alt); }
+.guide__answer p { margin-top: 0; color: var(--ink); }
+.guide__answer .guide__answer-label { margin-bottom: 0.35rem; font-size: var(--fs-sm); font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--teal-600); }
+.guide .table-wrap { margin-top: 1rem; overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+.guide table { width: 100%; min-width: 32rem; border-collapse: collapse; font-size: 0.95rem; }
+.guide caption { padding: 0.75rem 1rem 0; text-align: left; font-size: var(--fs-sm); color: var(--ink-faint); }
+.guide th, .guide td { padding: 0.75rem 1rem; text-align: left; vertical-align: top; color: var(--ink-soft); }
+.guide thead th { font-weight: 800; color: var(--ink); background: var(--surface-alt); }
+.guide tbody th { font-weight: 700; color: var(--ink); }
+.guide tbody tr + tr > * { border-top: 1px solid var(--line); }
+.guide__faq > div h3 { margin-top: 1.25rem; }
+.guide__cta { margin-top: 2.75rem; padding: 1.5rem; border-radius: 16px; background: var(--surface-alt); }
+.guide__cta h2 { margin-top: 0; }
+.guide__cta-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.guide__cta-actions a.btn { text-decoration: none; }
+.guide__cta-actions a.btn--primary, .guide__cta-actions a.btn--primary:hover { color: var(--navy-900); }
+.guide__cta-actions a.btn--dark, .guide__cta-actions a.btn--dark:hover { color: var(--white); }
+.guide__sources ul, .guide__related ul { font-size: var(--fs-sm); }

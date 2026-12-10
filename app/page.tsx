@@ -1,10 +1,11 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { Metadata } from "next";
 import SiteBehavior from "@/components/SiteBehavior";
 import IconSprite from "@/components/IconSprite";
 import SiteFooter from "@/components/SiteFooter";
 import LazyChat from "@/components/LazyChat";
 import { FAQS, faqQuestions } from "@/lib/faq";
+import { GUIDES } from "@/lib/guides";
 import { REVIEWS } from "@/lib/reviews";
 import { HOME_UPDATED_ISO, SERVICE_AREAS, SITE_NAME, SITE_URL, TRUSTPILOT_URL, jsonLd } from "@/lib/site";
 
@@ -38,6 +39,130 @@ const TESTIMONIALS = [
   { n: 1, poster: "testimonial-1.webp", uploadDate: "2026-10-29", duration: "PT32S" },
   { n: 2, poster: "testimonial-2.webp", uploadDate: "2026-10-29", duration: "PT1M7S" },
 ];
+
+const OPENDOOR_HOME_TYPES = "https://help.opendoor.com/selling/how-it-works/what-types-of-homes";
+const OHIO_PROBATE = "https://www.ohiolegalhelp.org/topic/overview-probate-administration-ohio";
+
+// Short answers for the most-searched selling situations. Business facts only from lib/site.ts and llms.txt.
+const SITUATION_QA: { q: string; icon: string; a: ReactNode }[] = [
+  {
+    q: "Can I sell my house in foreclosure in Columbus?",
+    icon: "i-shield",
+    a: (
+      <>
+        Often, yes, if the sale closes before the foreclosure sale and the price covers what you owe. We pay cash and can
+        close in as little as 7 days, which helps when time is short. See our guide to{" "}
+        <a href="/stop-foreclosure-columbus">facing foreclosure in Columbus</a>.
+      </>
+    ),
+  },
+  {
+    q: "Can I sell an inherited house in Columbus?",
+    icon: "i-home",
+    a: (
+      <>
+        Yes. We buy inherited houses as-is, so you don&rsquo;t have to clear out or fix up a family home. If it was in the
+        deceased person&rsquo;s name alone, Ohio <a href={OHIO_PROBATE} target="_blank" rel="noopener">usually requires probate</a>.
+        Read our guide to <a href="/sell-inherited-house-columbus">selling an inherited house in Columbus</a>.
+      </>
+    ),
+  },
+  {
+    q: "Can I sell a house with code violations in Columbus?",
+    icon: "i-doc",
+    a: "Yes. We buy houses with open code violations as-is. You don't need to fix them before closing.",
+  },
+  {
+    q: "Can I sell a house with tax liens or back taxes?",
+    icon: "i-dollar",
+    a: "Yes. We buy houses with tax liens. Back taxes and liens are normally paid from the sale proceeds at closing.",
+  },
+  {
+    q: "Can I sell a fire-damaged house in Columbus?",
+    icon: "i-wrench",
+    a: (
+      <>
+        Yes. We buy fire-damaged houses as-is, with no cleanup or repairs. Some iBuyers, including Opendoor, say homes with{" "}
+        <a href={OPENDOOR_HOME_TYPES} target="_blank" rel="noopener">extensive fire damage may not qualify</a>.
+      </>
+    ),
+  },
+  {
+    q: "Can I sell a rental with tenants still living there?",
+    icon: "i-handshake",
+    a: (
+      <>
+        Yes. We buy rentals with tenants in place, including problem tenants. Opendoor, by comparison,{" "}
+        <a href={OPENDOOR_HOME_TYPES} target="_blank" rel="noopener">generally requires a rental to be vacant at closing</a>.
+      </>
+    ),
+  },
+  {
+    q: "Can we sell our house during a divorce in Ohio?",
+    icon: "i-calendar",
+    a: "Yes. We buy houses as-is during a divorce, and you choose the closing date. Talk to your attorney first, since every owner on the deed usually has to sign.",
+  },
+  {
+    q: "Can I sell a house with structural damage?",
+    icon: "i-search",
+    a: "Yes. We buy houses with structural damage as-is. You don't need to make repairs first.",
+  },
+];
+
+// Comparison table. Agent and iBuyer cells are general facts from the sources listed under the table.
+type Cell = { ok: boolean; text: string };
+const COMPARE_ROWS: { label: string; us: string; agent: Cell; ibuyer: Cell }[] = [
+  {
+    label: "Who pays closing costs",
+    us: "We pay all normal closing costs",
+    agent: { ok: false, text: "You do, often 1 to 3% of the price before agent pay" },
+    ibuyer: { ok: false, text: "You do. Estimated costs come out of your proceeds" },
+  },
+  {
+    label: "Fees & commissions",
+    us: "No fees or commissions",
+    agent: { ok: false, text: "Agent commission, negotiable" },
+    ibuyer: { ok: false, text: "Opendoor fee, varies by market and home" },
+  },
+  {
+    label: "Repairs",
+    us: "None. Sold as-is",
+    agent: { ok: false, text: "Negotiated after the buyer's inspection" },
+    ibuyer: { ok: false, text: "Repair costs deducted from the offer after assessment" },
+  },
+  {
+    label: "Inspection, appraisal & financing",
+    us: "None required",
+    agent: { ok: false, text: "Usually required, deals can fall through" },
+    ibuyer: { ok: true, text: "No buyer loan. Home assessed by photos or a visit" },
+  },
+  {
+    label: "Time to close",
+    us: "As little as 7 days, most in 7 to 14",
+    agent: { ok: false, text: "Time on the market to find a buyer, then the buyer's loan has to close" },
+    ibuyer: { ok: false, text: "As little as 21 days" },
+  },
+  {
+    label: "Closing date",
+    us: "You choose the date",
+    agent: { ok: false, text: "Depends on the buyer's lender" },
+    ibuyer: { ok: true, text: "You choose, 21 to 60 days out" },
+  },
+  {
+    label: "Showings",
+    us: "Zero showings",
+    agent: { ok: false, text: "Multiple showings" },
+    ibuyer: { ok: true, text: "No showings, one walkthrough" },
+  },
+  {
+    label: "Condition & tenants",
+    us: "Any condition, tenants in place OK",
+    agent: { ok: false, text: "Condition affects price and buyer interest" },
+    ibuyer: { ok: false, text: "Major structural, fire or water damage may not qualify. Rentals generally must be vacant" },
+  },
+];
+
+const SELLER_GUIDES = GUIDES.filter((g) => g.kind === "guide");
 
 const homeGraph = {
   "@context": "https://schema.org",
@@ -203,8 +328,8 @@ export default function Home() {
             <div className="container">
               <header className="section__head" data-animate>
                 <p className="eyebrow">How It Works</p>
-                <h2 className="section__title">Three simple steps to <span className="hl">sold</span></h2>
-                <p className="section__lead">No showings, no open houses, no waiting on a buyer's bank. Here's the whole process.</p>
+                <h2 className="section__title">How does selling your house for cash in Columbus <span className="hl">work</span>?</h2>
+                <p className="section__lead">You tell us about the house by form or phone, which takes under 2 minutes. We send a no-obligation cash offer within 24 hours. If you accept, you pick the closing date. We can close in as little as 7 days, and most closings take 7 to 14 days. There are no showings, repairs or fees.</p>
               </header>
 
               <ol className="steps">
@@ -337,12 +462,13 @@ export default function Home() {
             <div className="container container--narrow">
               <header className="section__head" data-animate>
                 <p className="eyebrow">Compare Your Options</p>
-                <h2 className="section__title">Selling to us vs. listing with an agent</h2>
-                <p className="section__lead">Listing can make sense for some homes. But if you want speed, certainty, and zero out-of-pocket costs, here's how it stacks up.</p>
+                <h2 className="section__title">Cash buyer vs. agent vs. iBuyer: which is <span className="hl">right for you</span>?</h2>
+                <p className="section__lead">A cash buyer like us is the fastest and costs you nothing to sell, but the price reflects the repairs we take on. Listing with an agent can bring the highest price for a house in good shape, but it takes longer and costs more. An iBuyer such as Opendoor falls in between and suits homes in good condition.</p>
               </header>
 
               <div className="compare" data-animate>
                 <table>
+                  <caption className="sr-only">Selling a Columbus house: Columbus Home Buyers vs. a traditional agent vs. an iBuyer such as Opendoor</caption>
                   <thead>
                     <tr>
                       <th scope="col"><span className="sr-only">Category</span></th>
@@ -350,52 +476,31 @@ export default function Home() {
                         <span className="compare__brand"><svg className="icon"><use href="#i-home"/></svg> Columbus Home Buyers</span>
                       </th>
                       <th scope="col" className="compare__them">Traditional Agent</th>
+                      <th scope="col" className="compare__them">iBuyer (e.g. Opendoor)</th>
                     </tr>
                   </thead>
                   <tbody>
-                    <tr>
-                      <th scope="row">Closing Costs</th>
-                      <td className="compare__us" data-label="Columbus Home Buyers"><svg className="icon yes"><use href="#i-check"/></svg> None. We cover all costs</td>
-                      <td className="compare__them" data-label="Traditional Agent"><svg className="icon no"><use href="#i-x"/></svg> 2 to 5% of sale price</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Commissions</th>
-                      <td className="compare__us" data-label="Columbus Home Buyers"><svg className="icon yes"><use href="#i-check"/></svg> No commissions</td>
-                      <td className="compare__them" data-label="Traditional Agent"><svg className="icon no"><use href="#i-x"/></svg> Up to 6% of sale price</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Inspection &amp; Financing</th>
-                      <td className="compare__us" data-label="Columbus Home Buyers"><svg className="icon yes"><use href="#i-check"/></svg> None required</td>
-                      <td className="compare__them" data-label="Traditional Agent"><svg className="icon no"><use href="#i-x"/></svg> Required, deals can fall through</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Appraisal</th>
-                      <td className="compare__us" data-label="Columbus Home Buyers"><svg className="icon yes"><use href="#i-check"/></svg> No appraisal needed</td>
-                      <td className="compare__them" data-label="Traditional Agent"><svg className="icon no"><use href="#i-x"/></svg> Yes, required by lender</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Average Days to Close</th>
-                      <td className="compare__us" data-label="Columbus Home Buyers"><svg className="icon yes"><use href="#i-check"/></svg> 7 to 14 days</td>
-                      <td className="compare__them" data-label="Traditional Agent"><svg className="icon no"><use href="#i-x"/></svg> 30 to 90+ days</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Showings</th>
-                      <td className="compare__us" data-label="Columbus Home Buyers"><svg className="icon yes"><use href="#i-check"/></svg> Zero showings</td>
-                      <td className="compare__them" data-label="Traditional Agent"><svg className="icon no"><use href="#i-x"/></svg> Multiple showings</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Repairs</th>
-                      <td className="compare__us" data-label="Columbus Home Buyers"><svg className="icon yes"><use href="#i-check"/></svg> None. Sold as-is</td>
-                      <td className="compare__them" data-label="Traditional Agent"><svg className="icon no"><use href="#i-x"/></svg> Negotiated after inspection</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Closing Date</th>
-                      <td className="compare__us" data-label="Columbus Home Buyers"><svg className="icon yes"><use href="#i-check"/></svg> You choose the date</td>
-                      <td className="compare__them" data-label="Traditional Agent"><svg className="icon no"><use href="#i-x"/></svg> Depends on buyer's lender</td>
-                    </tr>
+                    {COMPARE_ROWS.map(({ label, us, agent, ibuyer }) => (
+                      <tr key={label}>
+                        <th scope="row">{label}</th>
+                        <td className="compare__us" data-label="Columbus Home Buyers"><svg className="icon yes"><use href="#i-check"/></svg> {us}</td>
+                        <td className="compare__them" data-label="Traditional Agent"><svg className={agent.ok ? "icon yes" : "icon no"}><use href={agent.ok ? "#i-check" : "#i-x"}/></svg> {agent.text}</td>
+                        <td className="compare__them" data-label="iBuyer (e.g. Opendoor)"><svg className={ibuyer.ok ? "icon yes" : "icon no"}><use href={ibuyer.ok ? "#i-check" : "#i-x"}/></svg> {ibuyer.text}</td>
+                      </tr>
+                    ))}
                   </tbody>
                 </table>
               </div>
+
+              <p className="situations__note" style={{ marginTop: "1.5rem", fontSize: "0.85rem" }}>
+                Sources:{" "}
+                <a href="https://www.redfin.com/blog/closing-costs/" target="_blank" rel="noopener">Redfin</a> (seller closing costs, negotiable commissions);{" "}
+                Opendoor help center on its <a href="https://help.opendoor.com/selling/understanding-your-offer/service-charge" target="_blank" rel="noopener">fee</a>,{" "}
+                <a href="https://help.opendoor.com/selling/understanding-your-offer/condition-adjustment" target="_blank" rel="noopener">repair deductions</a>,{" "}
+                <a href="https://help.opendoor.com/selling/how-it-works/how-is-opendoor-different" target="_blank" rel="noopener">closing timeline</a> and{" "}
+                <a href={OPENDOOR_HOME_TYPES} target="_blank" rel="noopener">eligible homes</a>, and its{" "}
+                <a href="https://www.opendoor.com/sell/columbus_oh" target="_blank" rel="noopener">Columbus page</a>. Opendoor terms can change; check your own offer.
+              </p>
             </div>
           </section>
 
@@ -404,8 +509,8 @@ export default function Home() {
             <div className="container">
               <header className="section__head" data-animate>
                 <p className="eyebrow">Any House. Any Situation.</p>
-                <h2 className="section__title">We help Columbus homeowners through tough spots</h2>
-                <p className="section__lead">Whatever's going on, you don't have to figure it out alone. We've seen it before, and we can usually help.</p>
+                <h2 className="section__title">Can you sell a Columbus house in a <span className="hl">tough situation</span>?</h2>
+                <p className="section__lead">Yes. We buy Columbus houses as-is in each of the situations below, including foreclosure, inherited homes, code violations, tax liens, fire damage and rentals with tenants. You don't need to make repairs or clean out the house first. If a deadline is coming, call us early so there is time to close.</p>
               </header>
 
               <ul className="chips" data-animate>
@@ -422,6 +527,16 @@ export default function Home() {
                 <li>Vacant Property</li>
                 <li>Fire Damage</li>
               </ul>
+
+              <div className="features" style={{ marginTop: "3rem" }}>
+                {SITUATION_QA.map(({ q, icon, a }) => (
+                  <article className="feature" data-animate key={q}>
+                    <span className="feature__icon"><svg className="icon"><use href={`#${icon}`}/></svg></span>
+                    <h3>{q}</h3>
+                    <p>{a}</p>
+                  </article>
+                ))}
+              </div>
 
               <p className="situations__note" data-animate>
                 Don't see yours? <a href="tel:+16144901163">Call us at (614) 490-1163</a> and let's talk it through. No pressure.
@@ -480,8 +595,8 @@ export default function Home() {
             <div className="container areas">
               <div className="areas__copy" data-animate>
                 <p className="eyebrow eyebrow--light">Where We Buy</p>
-                <h2 className="section__title section__title--light">Buying houses across Central Ohio</h2>
-                <p>We're Columbus locals. We buy in the city and throughout the suburbs of Franklin, Delaware and Fairfield counties.</p>
+                <h2 className="section__title section__title--light">Where do we buy houses for cash in Central Ohio?</h2>
+                <p>We buy houses for cash in Columbus and 15 nearby cities across Franklin, Delaware and Fairfield counties, from Delaware in the north to Lancaster in the southeast. The 24-hour offer, the Price Lock Guarantee and closing in as little as 7 days work the same in every city on this list. Not sure if you're in our area? Call us.</p>
 
                 <ul className="areas__list">
                   {SERVICE_AREAS.map((city) => <li key={city}>{city}</li>)}
@@ -657,7 +772,7 @@ export default function Home() {
             <div className="container container--narrow">
               <header className="section__head" data-animate>
                 <p className="eyebrow">Questions?</p>
-                <h2 className="section__title">Frequently asked questions</h2>
+                <h2 className="section__title">Questions about selling your Columbus house <span className="hl">for cash</span></h2>
               </header>
 
               <div className="faq" data-animate>
@@ -668,6 +783,15 @@ export default function Home() {
                   </div>
                 ))}
               </div>
+
+              <nav aria-label="Seller guides" data-animate>
+                <p className="situations__note">Seller guides</p>
+                <ul className="chips" style={{ marginTop: "1rem" }}>
+                  {SELLER_GUIDES.map((g) => (
+                    <li key={g.slug}><a href={`/${g.slug}`}>{g.title}</a></li>
+                  ))}
+                </ul>
+              </nav>
               <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(homeGraph)} />
             </div>
           </section>
