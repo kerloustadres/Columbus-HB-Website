@@ -38,12 +38,9 @@ export const FAQS: { q: string; a: string }[] = [
   },
 ];
 
-export const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQS.map(({ q, a }) => ({
-    "@type": "Question",
-    name: q,
-    acceptedAnswer: { "@type": "Answer", text: a },
-  })),
-};
+/** FAQ as schema.org Questions; app/page.tsx puts them on the home page's WebPage/FAQPage node. */
+export const faqQuestions = FAQS.map(({ q, a }) => ({
+  "@type": "Question",
+  name: q,
+  acceptedAnswer: { "@type": "Answer", text: a },
+}));

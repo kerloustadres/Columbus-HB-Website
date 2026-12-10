@@ -37,8 +37,10 @@ export const viewport: Viewport = {
   themeColor: "#0a111d",
 };
 
+// Counties the service-area cities sit in, for "we buy houses <county>" searches.
+const COUNTIES = ["Franklin County", "Delaware County", "Fairfield County"];
+
 const localBusiness = {
-  "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "@id": `${SITE_URL}/#business`,
   name: SITE_NAME,
@@ -58,11 +60,19 @@ const localBusiness = {
   logo: `${SITE_URL}/assets/images/logo.webp`,
   image: [`${SITE_URL}/opengraph-image`, `${SITE_URL}/assets/images/logo.webp`],
   sameAs: [TRUSTPILOT_URL],
-  areaServed: SERVICE_AREAS.map((name) => ({
-    "@type": "City",
-    name,
-    containedInPlace: { "@type": "State", name: "Ohio" },
-  })),
+  // Service-area business: city and state only until a street address is published.
+  address: { "@type": "PostalAddress", addressLocality: "Columbus", addressRegion: "OH", addressCountry: "US" },
+  areaServed: [
+    ...SERVICE_AREAS.map((name) => ({
+      "@type": "City",
+      name,
+      containedInPlace: { "@type": "State", name: "Ohio" },
+    })),
+    ...COUNTIES.map((name) => ({
+      "@type": "AdministrativeArea",
+      name: `${name}, Ohio`,
+    })),
+  ],
   knowsAbout: [
     "Selling a house for cash",
     "Selling a house as-is",
@@ -72,15 +82,20 @@ const localBusiness = {
     "Code violations",
     "Fire-damaged houses",
   ],
-  openingHours: "Mo-Su 08:00-20:00",
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    opens: "08:00",
+    closes: "20:00",
+  },
 };
 
 const website = {
-  "@context": "https://schema.org",
   "@type": "WebSite",
   "@id": `${SITE_URL}/#website`,
   name: SITE_NAME,
   url: SITE_URL,
+  inLanguage: "en-US",
   publisher: { "@id": `${SITE_URL}/#business` },
 };
 
@@ -88,7 +103,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={jakarta.variable} suppressHydrationWarning>
       <head>
-        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd([localBusiness, website])} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({ "@context": "https://schema.org", "@graph": [localBusiness, website] })} />
         {/* Enables the CSS entrance animations only when JS runs */}
         <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js");' }} />
       </head>

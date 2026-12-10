@@ -3,10 +3,10 @@ import type { Metadata } from "next";
 import SiteBehavior from "@/components/SiteBehavior";
 import IconSprite from "@/components/IconSprite";
 import SiteFooter from "@/components/SiteFooter";
-import ChatWidget from "@/components/ChatWidget";
-import { FAQS, faqSchema } from "@/lib/faq";
+import LazyChat from "@/components/LazyChat";
+import { FAQS, faqQuestions } from "@/lib/faq";
 import { REVIEWS } from "@/lib/reviews";
-import { SERVICE_AREAS, TRUSTPILOT_URL, jsonLd } from "@/lib/site";
+import { HOME_UPDATED_ISO, SERVICE_AREAS, SITE_NAME, SITE_URL, TRUSTPILOT_URL, jsonLd } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -15,6 +15,57 @@ export const metadata: Metadata = {
     title: "We Buy Houses in Columbus for Cash | Columbus Home Buyers",
     description: "A fair cash offer in 24 hours. No repairs, no fees, no commissions. Close in as little as 7 days.",
   },
+};
+
+const VIDEO_DIR = `${SITE_URL}/assets/videos`;
+
+// Upload dates are when each file was first published on this site; durations come from the files.
+const FOX28_VIDEO = {
+  "@type": "VideoObject",
+  "@id": `${SITE_URL}/#video-fox28`,
+  name: "Columbus Home Buyers on FOX 28 Good Day Extra",
+  description:
+    "Columbus Home Buyers sat down with FOX 28's Good Day Extra to talk about how they help Columbus homeowners sell, from family estates to rental properties.",
+  thumbnailUrl: `${VIDEO_DIR}/fox28-good-day-extra.webp`,
+  contentUrl: `${VIDEO_DIR}/fox28-good-day-extra.mp4`,
+  uploadDate: "2026-11-17",
+  duration: "PT3M54S",
+};
+
+// Display order on the page: newest seller video first.
+const TESTIMONIALS = [
+  { n: 3, poster: "testimonial-3-cover.webp", uploadDate: "2026-11-22", duration: "PT2M33S" },
+  { n: 1, poster: "testimonial-1.webp", uploadDate: "2026-10-29", duration: "PT32S" },
+  { n: 2, poster: "testimonial-2.webp", uploadDate: "2026-10-29", duration: "PT1M7S" },
+];
+
+const homeGraph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["WebPage", "FAQPage"],
+      "@id": `${SITE_URL}/#webpage`,
+      url: `${SITE_URL}/`,
+      name: "We Buy Houses in Columbus for Cash",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      about: { "@id": `${SITE_URL}/#business` },
+      inLanguage: "en-US",
+      dateModified: HOME_UPDATED_ISO,
+      mainEntity: faqQuestions,
+      video: [{ "@id": FOX28_VIDEO["@id"] }, ...TESTIMONIALS.map(({ n }) => ({ "@id": `${SITE_URL}/#video-testimonial-${n}` }))],
+    },
+    FOX28_VIDEO,
+    ...TESTIMONIALS.map(({ n, poster, uploadDate, duration }) => ({
+      "@type": "VideoObject",
+      "@id": `${SITE_URL}/#video-testimonial-${n}`,
+      name: `Seller testimonial ${n}: selling a Columbus house to ${SITE_NAME}`,
+      description: `A Columbus homeowner talks about selling their house for cash to ${SITE_NAME}.`,
+      thumbnailUrl: `${VIDEO_DIR}/${poster}`,
+      contentUrl: `${VIDEO_DIR}/testimonial-${n}.mp4`,
+      uploadDate,
+      duration,
+    })),
+  ],
 };
 
 export default function Home() {
@@ -27,7 +78,7 @@ export default function Home() {
         <header className="nav" id="nav">
           <div className="container nav__inner">
             <a href="#home" className="logo" aria-label="Columbus Home Buyers home">
-              <img className="logo__img" src="/assets/images/logo.webp" alt="Columbus Home Buyers logo" width="240" height="240" fetchPriority="high" />
+              <img className="logo__img" src="/assets/images/logo.webp" alt="Columbus Home Buyers logo" width="240" height="240" />
               <span className="logo__text">Columbus<strong>Home Buyers</strong></span>
             </a>
 
@@ -192,11 +243,7 @@ export default function Home() {
               </header>
 
               <div className="vids__grid vids__grid--3">
-                {[
-                  { n: 3, poster: "testimonial-3-cover.webp" },
-                  { n: 1, poster: "testimonial-1.webp" },
-                  { n: 2, poster: "testimonial-2.webp" },
-                ].map(({ n, poster }, i) => (
+                {TESTIMONIALS.map(({ n, poster }, i) => (
                   <figure className="vid" data-animate style={{ "--delay": `${i * 0.12}s` } as CSSProperties} key={n}>
                     <video preload="none" playsInline poster={`/assets/videos/${poster}`} width="720" height="1280" aria-label={`Video testimonial ${n} from a Columbus home seller`} title={`Seller testimonial ${n}`}>
                       <source src={`/assets/videos/testimonial-${n}.mp4`} type="video/mp4" />
@@ -229,7 +276,7 @@ export default function Home() {
                 <article className="feature" data-animate>
                   <span className="feature__icon"><svg className="icon"><use href="#i-dollar"/></svg></span>
                   <h3>No Fees or Commissions</h3>
-                  <p>Keep more money. We pay all closing costs, so there are zero hidden costs.</p>
+                  <p>Keep more money. We pay all normal closing costs and charge no fees or commissions.</p>
                 </article>
                 <article className="feature" data-animate>
                   <span className="feature__icon"><svg className="icon"><use href="#i-bolt"/></svg></span>
@@ -402,7 +449,7 @@ export default function Home() {
                           <svg key={i} className={i < r.stars ? "icon icon--fill" : "icon icon--fill star--off"} aria-hidden="true"><use href="#i-star"/></svg>
                         ))}
                       </span>
-                      <h3 className="review__title">{r.title}</h3>
+                      <p className="review__title">{r.title}</p>
                       <blockquote>&ldquo;{r.text}&rdquo;</blockquote>
                       <footer className="review__who"><span className="avatar" aria-hidden="true">{r.initials}</span><span><strong>{r.name}</strong>Trustpilot review</span></footer>
                     </article>
@@ -421,7 +468,7 @@ export default function Home() {
                 </span>
                 <span className="tp-card__body">
                   <strong>Read our reviews on Trustpilot</strong>
-                  <small>Unprompted reviews from real sellers</small>
+                  <small>Reviews from real sellers</small>
                 </span>
                 <svg className="icon tp-card__arrow"><use href="#i-arrow"/></svg>
               </a>
@@ -434,7 +481,7 @@ export default function Home() {
               <div className="areas__copy" data-animate>
                 <p className="eyebrow eyebrow--light">Where We Buy</p>
                 <h2 className="section__title section__title--light">Buying houses across Central Ohio</h2>
-                <p>We're Columbus locals, not an out-of-state call center. We buy in the city and throughout the surrounding suburbs and counties.</p>
+                <p>We're Columbus locals. We buy in the city and throughout the suburbs of Franklin, Delaware and Fairfield counties.</p>
 
                 <ul className="areas__list">
                   {SERVICE_AREAS.map((city) => <li key={city}>{city}</li>)}
@@ -473,7 +520,7 @@ export default function Home() {
                   <li><svg className="icon"><use href="#i-check"/></svg> Takes about 30 seconds</li>
                   <li><svg className="icon"><use href="#i-check"/></svg> 100% free, no obligation</li>
                   <li><svg className="icon"><use href="#i-check"/></svg> Offer locked with our Price Lock Guarantee</li>
-                  <li><svg className="icon"><use href="#i-check"/></svg> A real local person follows up, not a bot</li>
+                  <li><svg className="icon"><use href="#i-check"/></svg> A real local person calls you about your offer</li>
                 </ul>
 
                 <div className="offer__call">
@@ -492,7 +539,7 @@ export default function Home() {
                 <div className="form-card__progress" aria-hidden="true"><span id="formBar"></span></div>
                 <p className="form-card__step" id="formStepLabel">Step 1 of 6</p>
 
-                <form id="offerForm" noValidate>
+                <form id="offerForm" method="post" action="/api/lead" noValidate>
                   {/* Step 1: address */}
                   <fieldset className="fstep is-active" data-step="1">
                     <legend>What's the property address?</legend>
@@ -621,7 +668,7 @@ export default function Home() {
                   </div>
                 ))}
               </div>
-              <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqSchema)} />
+              <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(homeGraph)} />
             </div>
           </section>
 
@@ -648,7 +695,7 @@ export default function Home() {
           <a href="#offer" className="btn btn--primary">Get Cash Offer</a>
         </div>
 
-        <ChatWidget />
+        <LazyChat />
 
       <SiteBehavior />
     </>
