@@ -8,7 +8,7 @@ export type GuideEntry = {
   title: string;
   /** One sentence for link lists and llms.txt. */
   summary: string;
-  kind: "guide" | "city";
+  kind: "guide" | "situation" | "city";
   /** Date the content last changed in a meaningful way (YYYY-MM-DD). */
   updated: string;
 };
@@ -76,6 +76,125 @@ export const GUIDES: GuideEntry[] = [
     summary: "Selling a house for cash in Grove City, Ohio.",
     kind: "city",
     updated: "2026-12-11",
+  },
+  {
+    slug: "sell-house-code-violations-columbus",
+    title: "Selling a house with code violations",
+    summary: "How Columbus code enforcement works and how to sell a house with open violations or orders.",
+    kind: "situation",
+    updated: "2026-12-16",
+  },
+  {
+    slug: "sell-house-tax-liens-columbus",
+    title: "Selling a house with back taxes or liens",
+    summary: "How delinquent property taxes and liens work in Franklin County and how they're paid off when you sell.",
+    kind: "situation",
+    updated: "2026-12-16",
+  },
+  {
+    slug: "sell-house-during-divorce-columbus",
+    title: "Selling a house during a divorce",
+    summary: "How a shared house is handled in an Ohio divorce or dissolution and how a quick sale can help.",
+    kind: "situation",
+    updated: "2026-12-16",
+  },
+  {
+    slug: "sell-rental-with-tenants-columbus",
+    title: "Selling a rental with tenants",
+    summary: "What Ohio law says about selling a rental with tenants in place, and your options as a landlord.",
+    kind: "situation",
+    updated: "2026-12-16",
+  },
+  {
+    slug: "sell-fire-damaged-house-columbus",
+    title: "Selling a fire-damaged house",
+    summary: "Your options after a house fire in Columbus: insurance, repairs or selling as-is.",
+    kind: "situation",
+    updated: "2026-12-16",
+  },
+  {
+    slug: "sell-vacant-house-columbus",
+    title: "Selling a vacant house",
+    summary: "The costs and risks of an empty house in Columbus, from vacant-property rules to insurance, and how to sell it.",
+    kind: "situation",
+    updated: "2026-12-16",
+  },
+  {
+    slug: "we-buy-houses-reynoldsburg",
+    title: "We buy houses in Reynoldsburg",
+    summary: "Selling a house for cash in Reynoldsburg, Ohio.",
+    kind: "city",
+    updated: "2026-12-16",
+  },
+  {
+    slug: "we-buy-houses-gahanna",
+    title: "We buy houses in Gahanna",
+    summary: "Selling a house for cash in Gahanna, Ohio.",
+    kind: "city",
+    updated: "2026-12-16",
+  },
+  {
+    slug: "we-buy-houses-upper-arlington",
+    title: "We buy houses in Upper Arlington",
+    summary: "Selling a house for cash in Upper Arlington, Ohio.",
+    kind: "city",
+    updated: "2026-12-16",
+  },
+  {
+    slug: "we-buy-houses-worthington",
+    title: "We buy houses in Worthington",
+    summary: "Selling a house for cash in Worthington, Ohio.",
+    kind: "city",
+    updated: "2026-12-16",
+  },
+  {
+    slug: "we-buy-houses-pickerington",
+    title: "We buy houses in Pickerington",
+    summary: "Selling a house for cash in Pickerington, Ohio.",
+    kind: "city",
+    updated: "2026-12-16",
+  },
+  {
+    slug: "we-buy-houses-groveport",
+    title: "We buy houses in Groveport",
+    summary: "Selling a house for cash in Groveport, Ohio.",
+    kind: "city",
+    updated: "2026-12-16",
+  },
+  {
+    slug: "we-buy-houses-new-albany",
+    title: "We buy houses in New Albany",
+    summary: "Selling a house for cash in New Albany, Ohio.",
+    kind: "city",
+    updated: "2026-12-16",
+  },
+  {
+    slug: "we-buy-houses-canal-winchester",
+    title: "We buy houses in Canal Winchester",
+    summary: "Selling a house for cash in Canal Winchester, Ohio.",
+    kind: "city",
+    updated: "2026-12-16",
+  },
+  {
+    slug: "we-buy-houses-whitehall",
+    title: "We buy houses in Whitehall",
+    summary: "Selling a house for cash in Whitehall, Ohio.",
+    kind: "city",
+    updated: "2026-12-16",
+  },
+  {
+    slug: "we-buy-houses-delaware",
+    title: "We buy houses in Delaware",
+    summary: "Selling a house for cash in Delaware, Ohio.",
+    kind: "city",
+    updated: "2026-12-16",
+  },
+  {
+    slug: "we-buy-houses-lancaster",
+    title: "We buy houses in Lancaster",
+    summary: "Selling a house for cash in Lancaster, Ohio.",
+    kind: "city",
+    updated: "2026-12-16",
   },
 ];
 

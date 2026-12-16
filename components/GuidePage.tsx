@@ -29,10 +29,10 @@ export default function GuidePage({
 }) {
   const g = guide(slug);
   const url = `${SITE_URL}/${slug}`;
-  const related = GUIDES.filter((x) => x.slug !== slug && (g.kind === "city" ? true : x.kind === "guide"));
+  const related = GUIDES.filter((x) => x.slug !== slug && x.kind !== "city");
 
   const page: Record<string, unknown> = {
-    "@type": g.kind === "guide" ? ["WebPage", "Article"] : "WebPage",
+    "@type": g.kind === "city" ? "WebPage" : ["WebPage", "Article"],
     "@id": `${url}#webpage`,
     url,
     name: h1,

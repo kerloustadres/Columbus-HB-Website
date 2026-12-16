@@ -70,12 +70,22 @@ const SITUATION_QA: { q: string; icon: string; a: ReactNode }[] = [
   {
     q: "Can I sell a house with code violations in Columbus?",
     icon: "i-doc",
-    a: "Yes. We buy houses with open code violations as-is. You don't need to fix them before closing.",
+    a: (
+      <>
+        Yes. We buy houses with open code violations as-is. You don&rsquo;t need to fix them before closing. Read our guide to{" "}
+        <a href="/sell-house-code-violations-columbus">selling a house with code violations</a>.
+      </>
+    ),
   },
   {
     q: "Can I sell a house with tax liens or back taxes?",
     icon: "i-dollar",
-    a: "Yes. We buy houses with tax liens. Back taxes and liens are normally paid from the sale proceeds at closing.",
+    a: (
+      <>
+        Yes. We buy houses with tax liens. Back taxes and liens are normally paid from the sale proceeds at closing. See{" "}
+        <a href="/sell-house-tax-liens-columbus">selling a house with back taxes or liens</a>.
+      </>
+    ),
   },
   {
     q: "Can I sell a fire-damaged house in Columbus?",
@@ -83,7 +93,8 @@ const SITUATION_QA: { q: string; icon: string; a: ReactNode }[] = [
     a: (
       <>
         Yes. We buy fire-damaged houses as-is, with no cleanup or repairs. Some iBuyers, including Opendoor, say homes with{" "}
-        <a href={OPENDOOR_HOME_TYPES} target="_blank" rel="noopener">extensive fire damage may not qualify</a>.
+        <a href={OPENDOOR_HOME_TYPES} target="_blank" rel="noopener">extensive fire damage may not qualify</a>. See{" "}
+        <a href="/sell-fire-damaged-house-columbus">selling a fire-damaged house</a>.
       </>
     ),
   },
@@ -93,14 +104,20 @@ const SITUATION_QA: { q: string; icon: string; a: ReactNode }[] = [
     a: (
       <>
         Yes. We buy rentals with tenants in place, including problem tenants. Opendoor, by comparison,{" "}
-        <a href={OPENDOOR_HOME_TYPES} target="_blank" rel="noopener">generally requires a rental to be vacant at closing</a>.
+        <a href={OPENDOOR_HOME_TYPES} target="_blank" rel="noopener">generally requires a rental to be vacant at closing</a>. See{" "}
+        <a href="/sell-rental-with-tenants-columbus">selling a rental with tenants</a>.
       </>
     ),
   },
   {
     q: "Can we sell our house during a divorce in Ohio?",
     icon: "i-calendar",
-    a: "Yes. We buy houses as-is during a divorce, and you choose the closing date. Talk to your attorney first, since every owner on the deed usually has to sign.",
+    a: (
+      <>
+        Yes. We buy houses as-is during a divorce, and you choose the closing date. Talk to your attorney first, since every owner
+        on the deed usually has to sign. Read <a href="/sell-house-during-divorce-columbus">selling a house during a divorce</a>.
+      </>
+    ),
   },
   {
     q: "Can I sell a house with structural damage?",
@@ -162,7 +179,8 @@ const COMPARE_ROWS: { label: string; us: string; agent: Cell; ibuyer: Cell }[] =
   },
 ];
 
-const SELLER_GUIDES = GUIDES.filter((g) => g.kind === "guide");
+const SELLER_GUIDES = GUIDES.filter((g) => g.kind !== "city");
+const CITY_PAGE = new Map(GUIDES.filter((g) => g.kind === "city").map((g) => [g.title.replace("We buy houses in ", ""), `/${g.slug}`]));
 
 const homeGraph = {
   "@context": "https://schema.org",
@@ -599,7 +617,10 @@ export default function Home() {
                 <p>We buy houses for cash in Columbus and 15 nearby cities across Franklin, Delaware and Fairfield counties, from Delaware in the north to Lancaster in the southeast. The 24-hour offer, the Price Lock Guarantee and closing in as little as 7 days work the same in every city on this list. Not sure if you're in our area? Call us.</p>
 
                 <ul className="areas__list">
-                  {SERVICE_AREAS.map((city) => <li key={city}>{city}</li>)}
+                  {SERVICE_AREAS.map((city) => {
+                    const href = CITY_PAGE.get(city);
+                    return <li key={city}>{href ? <a href={href}>{city}</a> : city}</li>;
+                  })}
                 </ul>
 
                 <a href="#offer" className="btn btn--primary">See What We'll Pay <svg className="icon"><use href="#i-arrow"/></svg></a>
@@ -790,6 +811,7 @@ export default function Home() {
                   {SELLER_GUIDES.map((g) => (
                     <li key={g.slug}><a href={`/${g.slug}`}>{g.title}</a></li>
                   ))}
+                  <li><a href="/seller-guides">All guides and cities</a></li>
                 </ul>
               </nav>
               <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(homeGraph)} />

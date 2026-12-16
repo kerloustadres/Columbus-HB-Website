@@ -34,17 +34,18 @@ export default function SiteFooter({ topHref = "#top" }: { topHref?: string }) {
             {GUIDES.filter((g) => g.kind === "guide").map((g) => (
               <li key={g.slug}><Link href={`/${g.slug}`}>{g.title}</Link></li>
             ))}
+            <li><Link href="/seller-guides">All guides and situations</Link></li>
           </ul>
         </div>
 
         <div>
           <h3>We Buy In</h3>
-          <ul>
+          <ul className="footer__cities">
             <li><Link href="/">Columbus</Link></li>
             {GUIDES.filter((g) => g.kind === "city").map((g) => (
               <li key={g.slug}><Link href={`/${g.slug}`}>{g.title.replace("We buy houses in ", "")}</Link></li>
             ))}
-            <li><a href="/#areas">All service areas</a></li>
+            <li><Link href="/seller-guides">All service areas</Link></li>
           </ul>
         </div>
 

@@ -848,6 +848,7 @@ a.review__tag:hover { background: rgba(26, 80, 145, 0.16); }
 .areas__list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.65rem 1.5rem; margin: 2rem 0 2.25rem; }
 .areas__list li { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; color: rgba(255, 255, 255, 0.9); transition: color 0.2s ease, transform 0.25s var(--ease); }
 .areas__list li:hover { color: var(--teal-400); transform: translateX(3px); }
+.areas__list a { color: inherit; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.3); text-underline-offset: 0.2em; }
 .areas__list li::before {
   content: ""; flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%;
   background: var(--teal-400); box-shadow: 0 0 10px var(--teal-400);
@@ -1102,7 +1103,7 @@ a.review__tag:hover { background: rgba(26, 80, 145, 0.16); }
 .footer { background: var(--navy-950); color: rgba(255, 255, 255, 0.64); font-size: 0.95rem; }
 .footer__grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1.2fr 1fr 1.35fr;
+  grid-template-columns: 1.4fr 1fr 1.2fr 1.6fr 1.3fr;
   gap: 2.5rem;
   padding-block: clamp(3.5rem, 7vw, 5rem);
 }
@@ -1114,6 +1115,8 @@ a.review__tag:hover { background: rgba(26, 80, 145, 0.16); }
   color: var(--white);
 }
 .footer ul { display: grid; gap: 0.65rem; }
+.footer ul.footer__cities { display: block; columns: 2; column-gap: 1.25rem; }
+.footer__cities li { break-inside: avoid; margin-bottom: 0.65rem; }
 .footer a {
   text-decoration: none;
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;

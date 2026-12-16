@@ -10,8 +10,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}/${g.slug}`,
       lastModified: new Date(g.updated),
       changeFrequency: "monthly" as const,
-      priority: g.kind === "guide" ? 0.8 : 0.7,
+      priority: g.kind === "city" ? 0.7 : 0.8,
     })),
+    { url: `${SITE_URL}/seller-guides`, lastModified: new Date("2026-12-16"), changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/privacy-policy`, lastModified: new Date(LEGAL_UPDATED_ISO), changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/terms-and-conditions`, lastModified: new Date(LEGAL_UPDATED_ISO), changeFrequency: "yearly", priority: 0.3 },
   ];
