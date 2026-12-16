@@ -40,7 +40,8 @@
   --trustpilot: #00b67a;
 
   /* Type */
-  --font: var(--font-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font: var(--font-sans), "Instrument Sans", ui-sans-serif, sans-serif;
+  --font-display: var(--font-serif), "Instrument Serif", ui-serif, Georgia, serif;
   --fs-xs: 0.78rem;
   --fs-sm: 0.9rem;
   --fs-base: 1rem;
@@ -1727,3 +1728,185 @@ a.review__tag:hover { background: rgba(26, 80, 145, 0.16); }
 .guide__cta-actions a.btn--primary, .guide__cta-actions a.btn--primary:hover { color: var(--navy-900); }
 .guide__cta-actions a.btn--dark, .guide__cta-actions a.btn--dark:hover { color: var(--white); }
 .guide__sources ul, .guide__related ul { font-size: var(--fs-sm); }
+
+
+/* ==========================================================
+   19. Refined design (Dec 2026)
+   Replaces the template look: no frosted glass or color blobs on
+   light sections, flat buttons, solid accent text, left-aligned
+   editorial headings, two-tone icons on navy tiles, and a split
+   hero with a 3D street scene.
+   ========================================================== */
+
+/* Icons: thinner, calmer strokes. Two-tone accent comes from the sprite. */
+.icon { stroke-width: 1.75; --ic-accent: currentColor; --ic-accent-op: 0.18; }
+
+/* Light sections: plain surfaces */
+.section:not(.section--dark):not(.offer) { background: var(--surface); }
+.section--alt:not(.section--dark) { background: var(--surface-alt); }
+.offer { background: var(--surface-alt); }
+
+/* Cards: solid white, hairline border, quiet shadow */
+.step, .feature, .review, .faq__item, .chips li, .tp-card, .compare,
+.offer__call, .form-card, .vids, .carousel__btn {
+  background: var(--surface);
+  border-color: var(--line);
+  backdrop-filter: none;
+  box-shadow: 0 1px 2px rgba(15, 26, 46, 0.04);
+}
+.form-card { box-shadow: 0 24px 48px -24px rgba(15, 26, 46, 0.25); }
+.compare { box-shadow: 0 1px 2px rgba(15, 26, 46, 0.04); }
+.step:hover, .feature:hover, .review:hover, .tp-card:hover, .chips li:hover,
+.faq__item:hover, .faq__item.is-open, .offer__call:hover {
+  box-shadow: 0 18px 36px -22px rgba(15, 26, 46, 0.35);
+  border-color: var(--line-strong);
+}
+.chips li:hover { background: var(--teal-50); }
+.carousel__btn:hover { background: var(--navy-800); color: var(--white); }
+.field input, .option span { background: var(--white); }
+
+/* Buttons: flat */
+.btn--primary { background: var(--teal-400); box-shadow: 0 10px 24px -14px rgba(47, 143, 120, 0.9); }
+.btn--primary:hover { background: #63d3b6; box-shadow: 0 14px 28px -14px rgba(47, 143, 120, 1); }
+.btn--dark { background: var(--navy-900); box-shadow: none; }
+.btn--dark:hover { background: var(--blue-600); }
+.btn--light { background: var(--white); box-shadow: none; }
+.btn--ghost, .btn--outline-light { background: transparent; border-color: rgba(255, 255, 255, 0.3); backdrop-filter: none; box-shadow: none; }
+.btn--ghost:hover, .btn--outline-light:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.6); }
+.btn--ghost-dark { background: var(--white); border-color: var(--line-strong); box-shadow: none; }
+
+/* Headings: left-aligned, solid accent instead of gradient text */
+.section__head { margin-left: 0; text-align: left; max-width: 46rem; }
+.section__head .section__lead { margin-inline: 0; }
+.section__title .hl { background: none; color: var(--teal-600); }
+.section__title--light .hl { color: var(--teal-400); }
+.eyebrow { display: inline-flex; align-items: center; gap: 0.65rem; letter-spacing: 0.14em; }
+.eyebrow::before { content: ""; width: 1.5rem; height: 2px; border-radius: 2px; background: currentColor; }
+
+/* Icon tiles: solid navy with a teal two-tone icon */
+.step__icon, .feature__icon {
+  display: grid; place-items: center;
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  font-size: 1.5rem;
+  color: var(--teal-400);
+  background: var(--navy-900);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --ic-accent-op: 0.3;
+}
+.feature:hover .feature__icon, .step:hover .step__icon { background: var(--navy-800); color: var(--teal-400); transform: none; box-shadow: inset 0 0 0 1px rgba(79, 199, 168, 0.35); }
+.feature::before { display: none; }
+.feature:hover, .step:hover { transform: translateY(-3px); }
+
+/* Steps: big numbers, no dotted connector */
+.steps::before { display: none; }
+.step { display: block; text-align: left; padding: 2rem; }
+.step__num {
+  position: static; display: block;
+  margin-bottom: 1.5rem;
+  font-size: 3rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em;
+  color: var(--teal-500);
+}
+.step:hover .step__num { color: var(--teal-600); }
+.step__icon { position: absolute; top: 2rem; right: 2rem; margin: 0; }
+.steps + .center, #how .center { text-align: left; }
+
+/* Hero: split layout, text left, 3D scene right */
+.hero { place-items: center stretch; padding-bottom: 4.5rem; }
+.hero__gradient { animation: none; filter: blur(30px); opacity: 0.75; }
+.hero__inner {
+  width: 100%; max-width: 1240px; margin: 0 auto;
+  display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+  align-items: center; gap: 2rem;
+}
+.hero__content { max-width: 40rem; text-align: left; }
+.hero__eyebrow, .hero__trust li { background: none; border: 0; box-shadow: none; backdrop-filter: none; }
+.hero__eyebrow { padding: 0; margin-bottom: 1.4rem; letter-spacing: 0.14em; }
+.hero__title {
+  margin-top: 0;
+  font-size: clamp(2.4rem, 4.8vw, 4.25rem);
+  font-weight: 800; line-height: 1.03; letter-spacing: -0.035em;
+}
+.hero__accent { display: block; color: var(--teal-400); }
+.hero__tagline { margin: 1.5rem 0 0; max-width: 31rem; }
+.hero__actions { justify-content: flex-start; }
+.hero__trust { justify-content: flex-start; gap: 0.5rem 1.5rem; }
+.hero__trust li { padding: 0; }
+.hero__scene { position: relative; width: 100%; aspect-ratio: 1 / 1; max-height: 640px; }
+.hero__canvas { display: block; width: 100% !important; height: 100% !important; opacity: 0; transition: opacity 1.2s var(--ease); }
+.hero__scene.is-ready .hero__canvas { opacity: 1; }
+
+@media (max-width: 960px) {
+  .hero__inner { grid-template-columns: 1fr; gap: 0.5rem; }
+  .hero__scroll { display: none; }
+  .hero__scene { aspect-ratio: 4 / 3; max-height: 420px; margin-top: 0.5rem; }
+}
+@media (max-width: 640px) {
+  .hero__actions { align-items: stretch; }
+  .hero__trust { flex-direction: column; align-items: flex-start; }
+  .hero__scene { aspect-ratio: 1 / 0.85; }
+  .step { padding: 1.75rem 1.5rem; }
+  .step__num { font-size: 2.4rem; margin-bottom: 1rem; }
+  .step__icon { top: 1.75rem; right: 1.5rem; width: 48px; height: 48px; }
+  .feature__icon { width: 48px; height: 48px; }
+}
+
+/* ==========================================================
+   20. Typography
+   Two families. Instrument Serif (one weight, plus italic) sets
+   the headlines at a regular weight, so size, tight tracking and
+   the teal italic do the work instead of heavy bold. Instrument
+   Sans carries text, labels and buttons. All sizes are fluid.
+   ========================================================== */
+:root {
+  --fs-xs: clamp(0.72rem, 0.7rem + 0.1vw, 0.78rem);
+  --fs-sm: clamp(0.875rem, 0.85rem + 0.12vw, 0.9375rem);
+  --fs-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --fs-lg: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --fs-xl: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem);
+  --fs-2xl: clamp(2.3rem, 1.55rem + 3vw, 3.9rem);
+  --fs-display: clamp(2.9rem, 1.7rem + 4.9vw, 5.6rem);
+  --lh-body: 1.6;
+}
+body { font-feature-settings: "ss01", "cv11"; -webkit-font-smoothing: antialiased; }
+p, li { text-wrap: pretty; }
+
+/* Display headings: serif, regular weight */
+.hero__title, .section__title, .vids__title, .cta-band h2, .legal h1, .notfound h1,
+.fstep legend, .fsuccess h3, .reviews__score, .step__num, .guide__cta h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-optical-sizing: auto;
+}
+.hero__title { font-size: var(--fs-display); line-height: 0.98; letter-spacing: -0.025em; }
+.hero__accent { font-style: italic; letter-spacing: -0.01em; }
+.section__title { font-size: var(--fs-2xl); line-height: 1.02; letter-spacing: -0.02em; }
+.section__title .hl { font-style: italic; letter-spacing: -0.005em; }
+.vids__title, .cta-band h2 { font-size: var(--fs-xl); line-height: 1.08; letter-spacing: -0.015em; }
+.cta-band h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.1rem); }
+.legal h1, .notfound h1 { font-size: clamp(2.2rem, 1.5rem + 2.8vw, 3.5rem); line-height: 1.04; letter-spacing: -0.02em; }
+.fstep legend { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.1rem); line-height: 1.1; letter-spacing: -0.01em; }
+.fsuccess h3 { font-size: 2rem; letter-spacing: -0.01em; }
+.reviews__score { font-size: 4rem; letter-spacing: -0.03em; }
+.step__num { font-size: clamp(3rem, 2.4rem + 2vw, 4rem); letter-spacing: -0.02em; font-style: italic; }
+
+/* Text headings: sans, medium-semibold rather than heavy */
+.step h3, .feature h3, .review__title, .legal h2, .guide h3, .offer__call a, .compare thead th {
+  font-family: var(--font);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+.step h3, .feature h3 { font-size: clamp(1.1rem, 1.05rem + 0.25vw, 1.25rem); line-height: 1.25; }
+.legal h2 { font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.6rem); line-height: 1.2; }
+.legal p, .legal li { font-size: var(--fs-base); line-height: 1.7; }
+
+/* Labels: small caps-style tracking, medium weight */
+.eyebrow, .hero__eyebrow, .form-card__step, .guide__answer .guide__answer-label {
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.16em;
+}
+.section__lead, .hero__tagline { font-size: var(--fs-lg); line-height: 1.55; letter-spacing: -0.005em; }
+.btn { font-weight: 600; letter-spacing: -0.005em; }
+.logo__text strong { font-weight: 700; }

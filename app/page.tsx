@@ -4,6 +4,7 @@ import SiteBehavior from "@/components/SiteBehavior";
 import IconSprite from "@/components/IconSprite";
 import SiteFooter from "@/components/SiteFooter";
 import LazyChat from "@/components/LazyChat";
+import HeroScene from "@/components/HeroScene";
 import { FAQS, faqQuestions } from "@/lib/faq";
 import { GUIDES } from "@/lib/guides";
 import { REVIEWS } from "@/lib/reviews";
@@ -278,21 +279,16 @@ export default function Home() {
           {/* ============ HERO ============ */}
           <section className="hero" id="home">
             <div className="hero__gradient" aria-hidden="true"></div>
-            <canvas className="hero__particles" id="particles" aria-hidden="true"></canvas>
             <div className="hero__vignette" aria-hidden="true"></div>
 
+            <div className="hero__inner">
             <div className="hero__content">
               <p className="hero__eyebrow reveal">
                 <span className="dot"></span> Columbus, Ohio &middot; Local Cash Buyers
               </p>
 
-              {/* The brand is the big visual line; the h1 carries the phrase sellers search for. */}
-              <p className="hero__name reveal">
-                Columbus <span className="accent">Home Buyers</span>
-              </p>
-
               <h1 className="hero__title reveal">
-                Sell Your Columbus House Fast. <span className="nowrap">Get Paid in Cash.</span>
+                Sell Your Columbus House Fast. <span className="hero__accent">Get Paid in Cash.</span>
               </h1>
 
               <p className="hero__tagline reveal">
@@ -316,6 +312,9 @@ export default function Home() {
                 <li><svg className="icon"><use href="#i-check"/></svg> No Repairs. No Fees.</li>
                 <li><svg className="icon"><use href="#i-check"/></svg> Trusted Local Buyer</li>
               </ul>
+            </div>
+
+            <HeroScene />
             </div>
 
             <a href="#tv" className="hero__scroll" aria-label="Scroll down"><span></span></a>

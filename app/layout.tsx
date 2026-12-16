@@ -1,13 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Instrument_Sans, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { EMAIL, PHONE_PRIMARY, PHONE_SECONDARY, SERVICE_AREAS, SITE_NAME, SITE_URL, TRUSTPILOT_URL, jsonLd } from "@/lib/site";
 
-// Self-hosted at build time: no request to Google Fonts and a size-matched fallback, so text doesn't shift when it loads.
-const jakarta = Plus_Jakarta_Sans({
+// Type: Instrument Serif for display headings, Instrument Sans (variable weight) for text and UI.
+// Both are SIL Open Font License 1.1 (free for commercial use). next/font downloads them at build
+// time and serves them from this site as subset WOFF2 with a size-matched fallback, so there is
+// no request to Google and no layout shift when they load.
+const sans = Instrument_Sans({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-jakarta",
+  variable: "--font-sans",
+});
+const serif = Instrument_Serif({
+  weight: "400",
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-serif",
 });
 
 export const metadata: Metadata = {
@@ -101,7 +111,7 @@ const website = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={jakarta.variable} suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({ "@context": "https://schema.org", "@graph": [localBusiness, website] })} />
         {/* Enables the CSS entrance animations only when JS runs */}
