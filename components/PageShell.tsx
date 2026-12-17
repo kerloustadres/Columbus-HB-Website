@@ -40,8 +40,8 @@ export default function PageShell({ crumbs, children }: { crumbs?: Crumb[]; chil
       <IconSprite />
       <header className="page-top" id="top">
         <div className="container page-top__inner">
-          <Link href="/" className="logo" aria-label="Columbus Home Buyers home">
-            <img className="logo__img" src="/assets/images/logo.webp" alt="Columbus Home Buyers logo" width="240" height="240" />
+          <Link href="/" className="logo">
+            <img className="logo__img" src="/assets/images/logo.webp" alt="" width="240" height="240" />
             <span className="logo__text">Columbus<strong>Home Buyers</strong></span>
           </Link>
           <div className="page-top__actions">

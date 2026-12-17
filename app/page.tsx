@@ -221,8 +221,8 @@ export default function Home() {
         {/* ============ NAV ============ */}
         <header className="nav" id="nav">
           <div className="container nav__inner">
-            <a href="#home" className="logo" aria-label="Columbus Home Buyers home">
-              <img className="logo__img" src="/assets/images/logo.webp" alt="Columbus Home Buyers logo" width="240" height="240" />
+            <a href="#home" className="logo">
+              <img className="logo__img" src="/assets/images/logo.webp" alt="" width="240" height="240" />
               <span className="logo__text">Columbus<strong>Home Buyers</strong></span>
             </a>
 
@@ -330,7 +330,7 @@ export default function Home() {
               </header>
 
               <figure className="vid vid--wide" data-animate>
-                <video preload="none" playsInline poster="/assets/videos/fox28-good-day-extra.webp" width="960" height="540" aria-label="Columbus Home Buyers interview on FOX 28 Good Day Extra" title="Columbus Home Buyers on FOX 28 Good Day Extra">
+                <video preload="none" playsInline data-poster="/assets/videos/fox28-good-day-extra.webp" width="960" height="540" aria-label="Columbus Home Buyers interview on FOX 28 Good Day Extra" title="Columbus Home Buyers on FOX 28 Good Day Extra">
                   <source src="/assets/videos/fox28-good-day-extra.mp4" type="video/mp4" />
                 </video>
                 <button className="vid__play" aria-label="Play the FOX 28 Good Day Extra interview">
@@ -387,7 +387,7 @@ export default function Home() {
               <div className="vids__grid vids__grid--3">
                 {TESTIMONIALS.map(({ n, poster }, i) => (
                   <figure className="vid" data-animate style={{ "--delay": `${i * 0.12}s` } as CSSProperties} key={n}>
-                    <video preload="none" playsInline poster={`/assets/videos/${poster}`} width="720" height="1280" aria-label={`Video testimonial ${n} from a Columbus home seller`} title={`Seller testimonial ${n}`}>
+                    <video preload="none" playsInline data-poster={`/assets/videos/${poster}`} width="720" height="1280" aria-label={`Video testimonial ${n} from a Columbus home seller`} title={`Seller testimonial ${n}`}>
                       <source src={`/assets/videos/testimonial-${n}.mp4`} type="video/mp4" />
                     </video>
                     <button className="vid__play" aria-label={`Play seller testimonial ${n}`}>

@@ -8,8 +8,8 @@ export default function SiteFooter({ topHref = "#top" }: { topHref?: string }) {
     <footer className="footer">
       <div className="container footer__grid">
         <div className="footer__brand">
-          <Link href="/" className="logo logo--light" aria-label="Columbus Home Buyers home">
-            <img className="logo__img" src="/assets/images/logo.webp" alt="Columbus Home Buyers logo" width="240" height="240" loading="lazy" decoding="async" />
+          <Link href="/" className="logo logo--light">
+            <img className="logo__img" src="/assets/images/logo.webp" alt="" width="240" height="240" loading="lazy" decoding="async" />
             <span className="logo__text">Columbus<strong>Home Buyers</strong></span>
           </Link>
           <p>Local cash home buyers helping Columbus homeowners sell fast, as-is, with no fees and no commissions.</p>

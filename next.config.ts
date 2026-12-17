@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Put the site CSS inside the HTML instead of a separate render-blocking file. Most visitors
+  // are first-time sellers arriving from search, so they save a round trip before first paint.
+  experimental: { inlineCss: true },
   async redirects() {
     return [
       // One canonical host: www.columbushb.com/* goes straight to columbushb.com/* in a single permanent hop.

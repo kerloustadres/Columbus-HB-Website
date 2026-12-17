@@ -14,6 +14,7 @@ import { useEffect, useRef, useState } from "react";
 export default function HeroScene() {
   const mountRef = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
+  const [dragged, setDragged] = useState(false);
 
   useEffect(() => {
     const mount = mountRef.current;
@@ -35,13 +36,21 @@ export default function HeroScene() {
         const finePointer = window.matchMedia("(pointer: fine)").matches;
 
         const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+        const small = !finePointer || window.innerWidth < 760;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, small ? 1.5 : 1.75));
         renderer.shadowMap.enabled = true;
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.05;
         renderer.domElement.className = "hero__canvas";
+        // Without a graphics chip, WebGL is drawn on the CPU (SwiftShader, llvmpipe). A constant
+        // animation there would hog the phone, so those devices get one still frame that still
+        // turns when dragged.
+        const gl = renderer.getContext();
+        const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+        const gpu = String(dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+        const still = reduceMotion || /swiftshader|llvmpipe|softpipe|software|basic render/i.test(gpu);
         mount.appendChild(renderer.domElement);
 
         const scene = new THREE.Scene();
@@ -53,7 +62,7 @@ export default function HeroScene() {
         const moon = new THREE.DirectionalLight(0xbcd2ff, 1.5);
         moon.position.set(-7, 11, -5);
         moon.castShadow = true;
-        moon.shadow.mapSize.set(1024, 1024);
+        moon.shadow.mapSize.set(small ? 512 : 1024, small ? 512 : 1024);
         Object.assign(moon.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 40 });
         moon.shadow.radius = 5;
         moon.shadow.bias = -0.0006;
@@ -263,9 +272,63 @@ export default function HeroScene() {
         };
         if (finePointer && !reduceMotion) window.addEventListener("pointermove", onMove, { passive: true });
 
+        // Drag to turn: works with a finger or a mouse. The canvas uses touch-action: pan-y, so a
+        // sideways swipe turns the street while an up/down swipe still scrolls the page.
+        let spin = 0; // yaw added by dragging, kept after release
+        let tilt = 0; // small pitch change, mouse only
+        let vel = 0; // glide after release
+        let dragId: number | null = null;
+        let lastX = 0;
+        let lastY = 0;
+        let lastT = 0;
+        const el = renderer.domElement;
+        el.style.touchAction = "pan-y";
+        el.style.cursor = "grab";
+        const onDown = (e: PointerEvent) => {
+          if (dragId !== null) return;
+          dragId = e.pointerId;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          lastT = performance.now();
+          vel = 0;
+          el.style.cursor = "grabbing";
+          if (e.pointerType === "mouse") el.setPointerCapture(e.pointerId);
+          setDragged(true);
+        };
+        const onDrag = (e: PointerEvent) => {
+          if (e.pointerId !== dragId) return;
+          const now = performance.now();
+          const dx = e.clientX - lastX;
+          const dy = e.clientY - lastY;
+          const w = Math.max(280, mount.clientWidth);
+          const d = -(dx / w) * Math.PI * 1.4;
+          spin += d;
+          vel = d / Math.max(8, now - lastT);
+          if (e.pointerType === "mouse") tilt = Math.min(0.32, Math.max(-0.28, tilt + (dy / w) * 1.2));
+          lastX = e.clientX;
+          lastY = e.clientY;
+          lastT = now;
+          if (still) {
+            yaw = 0.62 + spin;
+            pitch = 0.5 + tilt;
+            frame(10);
+          }
+        };
+        const onUp = (e: PointerEvent) => {
+          if (e.pointerId !== dragId) return;
+          dragId = null;
+          el.style.cursor = "grab";
+          if (performance.now() - lastT > 80) vel = 0;
+        };
+        el.addEventListener("pointerdown", onDown);
+        el.addEventListener("pointermove", onDrag);
+        el.addEventListener("pointerup", onUp);
+        el.addEventListener("pointercancel", onUp);
+
         const clock = new THREE.Clock();
         let yaw = 0.62;
         let pitch = 0.5;
+        let prevT = 0;
         const place = () => {
           camera.position.set(
             target.x + baseDist * Math.cos(pitch) * Math.sin(yaw),
@@ -286,12 +349,20 @@ export default function HeroScene() {
           for (const w of windows) w.m.emissiveIntensity = w.on * ease((t - w.at) / 0.35);
           lamps.forEach((l, i) => (l.intensity = 6 * ease((t - 0.3 - i * 0.2) / 0.5)));
           sign.scale.setScalar(1.35 * Math.max(0.001, back((t - 1.9) / 0.55)));
-          if (!reduceMotion) {
+          if (!still) {
+            const dt = Math.min(0.05, t - prevT) * 1000;
+            prevT = t;
+            if (dragId === null && Math.abs(vel) > 0.00002) {
+              spin += vel * dt;
+              vel *= Math.pow(0.94, dt / 16.7);
+            }
             world.position.y = Math.sin(t * 0.8) * 0.12;
-            const wantYaw = 0.62 + Math.sin(t * 0.12) * 0.22 + mx * 0.18;
-            const wantPitch = 0.5 + my * 0.06;
-            yaw += (wantYaw - yaw) * 0.04;
-            pitch += (wantPitch - pitch) * 0.04;
+            const dragging = dragId !== null;
+            const wantYaw = 0.62 + spin + (dragging ? 0 : Math.sin(t * 0.12) * 0.22) + mx * 0.18;
+            const wantPitch = 0.5 + tilt + my * 0.06;
+            const k = dragging ? 0.35 : 0.06;
+            yaw += (wantYaw - yaw) * k;
+            pitch += (wantPitch - pitch) * k;
             stars.rotation.y = t * 0.01;
             starMat.opacity = 0.6 + Math.sin(t * 1.7) * 0.12;
           }
@@ -301,19 +372,24 @@ export default function HeroScene() {
 
         let raf = 0;
         let visible = true;
-        const loop = () => {
+        // Phones draw at up to 30 frames a second, which looks the same here and saves battery.
+        const minGap = small ? 32 : 0;
+        let lastDraw = 0;
+        const loop = (now = 0) => {
           raf = requestAnimationFrame(loop);
           if (!visible || document.hidden) return;
+          if (now - lastDraw < minGap) return;
+          lastDraw = now;
           frame(clock.getElapsedTime());
         };
-        if (reduceMotion) {
+        if (still) {
           frame(10); // everything on, one still frame
         } else {
           loop();
         }
         const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
         io.observe(mount);
-        const onResizeStill = () => reduceMotion && frame(10);
+        const onResizeStill = () => still && frame(10);
         window.addEventListener("resize", onResizeStill);
         setReady(true);
 
@@ -322,6 +398,10 @@ export default function HeroScene() {
           io.disconnect();
           ro.disconnect();
           window.removeEventListener("pointermove", onMove);
+          el.removeEventListener("pointerdown", onDown);
+          el.removeEventListener("pointermove", onDrag);
+          el.removeEventListener("pointerup", onUp);
+          el.removeEventListener("pointercancel", onUp);
           window.removeEventListener("resize", onResizeStill);
           scene.traverse((o) => {
             const m = o as Mesh;
@@ -341,13 +421,33 @@ export default function HeroScene() {
     // Wait for an idle moment after the first paint so the headline is never delayed.
     let idleId: number | undefined;
     let timer: ReturnType<typeof setTimeout> | undefined;
-    if ("requestIdleCallback" in window) idleId = window.requestIdleCallback(() => start(), { timeout: 2500 });
-    else timer = setTimeout(start, 1200);
+    // Start after the page has fully loaded and the browser is idle, so the 3D never competes
+    // with the headline, fonts or the first tap.
+    // The first scroll, touch, key or mouse move starts it at once; otherwise it starts 3.5 s
+    // after load. Either way the three.js download stays out of the way of the first paint.
+    const wake = ["pointermove", "pointerdown", "touchstart", "scroll", "keydown", "wheel"] as const;
+    let begun = false;
+    const go = () => {
+      if (begun) return;
+      begun = true;
+      wake.forEach((ev) => window.removeEventListener(ev, go));
+      if (timer) clearTimeout(timer);
+      if ("requestIdleCallback" in window) idleId = window.requestIdleCallback(() => start(), { timeout: 1000 });
+      else start();
+    };
+    const begin = () => {
+      wake.forEach((ev) => window.addEventListener(ev, go, { passive: true, once: true }));
+      timer = setTimeout(go, 3500);
+    };
+    if (document.readyState === "complete") begin();
+    else window.addEventListener("load", begin, { once: true });
 
     return () => {
       cancelled = true;
       if (idleId !== undefined) window.cancelIdleCallback(idleId);
       if (timer) clearTimeout(timer);
+      window.removeEventListener("load", begin);
+      wake.forEach((ev) => window.removeEventListener(ev, go));
       cleanup?.();
     };
   }, []);
@@ -357,7 +457,14 @@ export default function HeroScene() {
       ref={mountRef}
       className={`hero__scene${ready ? " is-ready" : ""}`}
       role="img"
-      aria-label="3D illustration of a Columbus street at dusk, with a SOLD sign in front of a house"
-    />
+      aria-label="3D illustration of a Columbus street at dusk, with a SOLD sign in front of a house. Drag sideways to turn it."
+    >
+      {ready && !dragged && (
+        <span className="hero__drag" aria-hidden="true">
+          <svg className="icon" viewBox="0 0 24 24"><path d="M8 9 4.5 12 8 15M16 9l3.5 3L16 15M5 12h14" /></svg>
+          Drag to turn
+        </span>
+      )}
+    </div>
   );
 }
